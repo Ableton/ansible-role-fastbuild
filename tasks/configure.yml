@@ -1,6 +1,7 @@
 ---
 - name: Ensure FASTBuild cache directory exists
   become: true
+  become_method: ansible.builtin.runas
   become_user: "{{ fastbuild_cache_owner }}"
   ansible.windows.win_file:
     path: "{{ fastbuild_cache_dir }}"
